@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Vault | Ultra Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Outfit:wght@300;400;600;800;900&family=Plus+Jakarta+Sans:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-deep-dark" id="body-theme">
+
+    <div class="dynamic-bg">
+        <div class="dark-void"></div>
+        <div class="liquid-gradient"></div>
+        <div class="cyber-grid-anim"></div>
+        <div class="floating-particles" id="particles-zone"></div>
+        <div class="energy-pulse"></div>
+    </div>
+
+    <section id="auth-screen" class="auth-section">
+        <div class="auth-box glass-heavy float-anim">
+            <div class="auth-logo-wrap">
+                <i class="fa-solid fa-fingerprint auth-icon theme-text-glow"></i>
+                <div class="pulse-ring-continuous"></div>
+            </div>
+            <h1 class="font-heading title-glow mt-15">AEGIS <span class="theme-text">VAULT</span></h1>
+            <p class="text-muted tracking-wide font-code">QUANTUM CORE READY</p>
+            
+            <div class="scanner-container mt-40">
+                <button class="fingerprint-btn" id="scan-btn">
+                    <i class="fa-solid fa-fingerprint"></i>
+                    <div class="scan-laser hidden" id="laser"></div>
+                </button>
+                <svg class="progress-ring" width="160" height="160">
+                    <circle class="ring-bg" cx="80" cy="80" r="74"></circle>
+                    <circle class="ring-fill theme-stroke" id="scan-progress" cx="80" cy="80" r="74"></circle>
+                </svg>
+            </div>
+            <p id="scan-text" class="scan-msg mt-20 font-code blink-text">HOLD TO DECRYPT</p>
+        </div>
+    </section>
+
+    <section id="panic-screen" class="hidden">
+        <div class="panic-content">
+            <div class="warning-icon-wrap">
+                <i class="fa-solid fa-radiation text-danger" style="font-size: 7rem;"></i>
+                <div class="warning-pulse-extreme"></div>
+            </div>
+            <h1 class="font-heading text-danger mt-20" style="font-size: 5rem; letter-spacing: 5px; text-shadow: 0 0 30px #ff0055;">SYSTEM LOCKED</h1>
+            <button class="action-btn btn-danger mt-30" onclick="location.reload()" style="font-size: 1.5rem; padding: 20px 40px;">
+                <i class="fa-solid fa-rotate-right fa-spin"></i> REBOOT CORE
+            </button>
+        </div>
+    </section>
+
+    <div id="main-app" class="app-layout hidden">
+        <header class="top-hud">
+            <div class="brand font-heading float-anim">
+                <i class="fa-solid fa-cloud-lock theme-text theme-text-glow"></i> AegisVault
+            </div>
+
+            <div class="hud-storage glass-panel">
+                <div class="storage-text font-code">
+                    <i class="fa-solid fa-database theme-text"></i> <span id="storage-text" class="theme-text font-bold">0.0 MB / 64 GB</span>
+                </div>
+                <div class="progress-bg mt-5">
+                    <div class="progress-bar theme-bg-glow continuous-gradient" id="storage-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button class="panic-btn btn-danger pulse-danger" onclick="activatePanicLock()">
+                    <i class="fa-solid fa-biohazard fa-spin-hover"></i> PANIC
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Nahid+Mahmud&background=random&color=fff" alt="Profile" class="theme-border">
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="views-container">
+                
+                <section id="dashboard-view" class="view active-view">
+                    <div class="header-text-anim text-center">
+                        <h1 class="page-title font-heading">Data Sanctuary</h1>
+                        <p class="text-muted font-code mt-10">Upload files here. Images will automatically sync to Media Vault.</p>
+                    </div>
+
+                    <input type="file" id="real-file-input" class="hidden" multiple accept="image/*,video/*,application/pdf,.zip,.rar">
+                    
+                    <div class="upload-zone glass-panel mt-40 theme-border-hover float-anim" id="upload-zone" onclick="document.getElementById('real-file-input').click()">
+                        <div class="upload-inner" id="upload-content">
+                            <div class="upload-icon-wrap">
+                                <i class="fa-solid fa-satellite-dish theme-text upload-icon continuous-pulse"></i>
+                            </div>
+                            <h2 class="font-heading mt-20">Click to Select Real Files</h2>
+                            <p class="text-muted mt-10 font-code">AES-256 Encrypted • Auto-Gallery Sync</p>
+                        </div>
+                        <div class="upload-processing hidden" id="upload-progress-ui">
+                            <div class="preview-ring theme-border" id="upload-img-preview" style="background-image: url('');">
+                                <i class="fa-solid fa-atom fa-spin theme-text" id="upload-default-icon" style="font-size: 3rem;"></i>
+                            </div>
+                            <h3 class="mt-15 font-heading title-glow">Quantum Encryption...</h3>
+                            <p class="font-code theme-text mt-5" id="upload-filename">Scanning...</p>
+                            <div class="progress-bg mt-15" style="width: 300px; margin: 0 auto;">
+                                <div class="progress-bar theme-bg-glow continuous-gradient" id="live-upload-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title mt-40 font-heading"><i class="fa-solid fa-server theme-text mr-10"></i> System Directory</h2>
+                    <div class="file-grid mt-20" id="file-grid">
+                        </div>
+                </section>
+
+                <section id="photos-view" class="view">
+                    <div class="header-text-anim text-center">
+                        <h1 class="page-title font-heading">Media Vault</h1>
+                        <p class="text-muted font-code mt-10">Click on any image to view in Full-Screen Holograph.</p>
+                    </div>
+                    
+                    <div class="photo-grid mt-40" id="gallery-grid">
+                        </div>
+                </section>
+
+                <section id="secrets-view" class="view">
+                    <div class="header-text-anim text-center">
+                        <h1 class="page-title font-heading text-danger"><i class="fa-solid fa-skull"></i> The Hideout</h1>
+                        <p class="text-muted font-code mt-10">Maximum security clearance verified.</p>
+                    </div>
+                    <div class="secrets-grid mt-40">
+                        <div class="secret-card glass-panel border-danger float-anim">
+                            <i class="fa-solid fa-key text-danger s-icon"></i>
+                            <h3 class="font-heading mt-20">Crypto Keys</h3>
+                        </div>
+                        <div class="secret-card glass-panel border-danger float-anim-slow">
+                            <i class="fa-solid fa-folder-closed text-danger s-icon"></i>
+                            <h3 class="font-heading mt-20">Dark Web Logs</h3>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <nav class="cyber-dock glass-heavy">
+            <div class="dock-item active" onclick="switchView('dashboard', this)" title="Data Sanctuary">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span class="dock-tooltip">Sanctuary</span>
+            </div>
+            <div class="dock-item" onclick="switchView('photos', this)" title="Media Vault">
+                <i class="fa-solid fa-images"></i>
+                <span class="dock-tooltip">Gallery</span>
+            </div>
+            <div class="dock-divider"></div>
+            <div class="dock-item danger-dock" onclick="openSecrets()" title="The Hideout">
+                <i class="fa-solid fa-user-secret"></i>
+                <span class="dock-tooltip">Hideout</span>
+            </div>
+            <div class="dock-divider"></div>
+            <div class="dock-item" onclick="openThemeModal()" title="Extreme Themes">
+                <i class="fa-solid fa-wand-magic-sparkles theme-text"></i>
+                <span class="dock-tooltip">Themes</span>
+            </div>
+        </nav>
+    </div>
+
+    <div id="image-viewer-modal" class="modal-overlay hidden" onclick="closeImageViewer()">
+        <button class="close-viewer-btn"><i class="fa-solid fa-xmark"></i></button>
+        <img id="full-screen-img" src="" alt="Full Screen Image" class="holographic-img">
+    </div>
+
+    <div id="theme-modal" class="modal-overlay hidden">
+        <div class="modal-box glass-heavy text-center">
+            <h2 class="font-heading mb-20 theme-text"><i class="fa-solid fa-palette"></i> Neural Themes</h2>
+            <div class="theme-grid">
+                <button class="theme-btn" onclick="setTheme('theme-deep-dark')"><span class="theme-color bg-blue"></span> Deep Abyss</button>
+                <button class="theme-btn" onclick="setTheme('theme-cyber-dark')"><span class="theme-color bg-neon"></span> Cyber Glitch</button>
+                <button class="theme-btn" onclick="setTheme('theme-emerald-dark')"><span class="theme-color bg-emerald"></span> Toxic Emerald</button>
+                <button class="theme-btn" onclick="setTheme('theme-crimson-dark')"><span class="theme-color bg-crimson"></span> Crimson Hell</button>
+            </div>
+            <button class="action-btn btn-outline w-full mt-30" onclick="closeThemeModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="pin-modal" class="modal-overlay hidden">
+        <div class="modal-box glass-heavy border-danger text-center" id="pin-box">
+            <i class="fa-solid fa-lock text-danger lock-icon continuous-pulse mb-20" style="font-size: 4rem;"></i>
+            <h2 class="font-heading text-danger">CLASSIFIED ZONE</h2>
+            <input type="password" id="secret-pin" class="cyber-input text-center text-danger mt-20" placeholder="****" maxlength="4">
+            <p id="pin-error" class="text-danger mt-10 hidden font-code error-shake">AUTH FAILED</p>
+            <div class="modal-actions mt-30">
+                <button class="action-btn btn-outline" onclick="closeSecrets()">Abort</button>
+                <button class="action-btn btn-danger" onclick="verifyPin()">Decrypt</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="premium-modal" class="modal-overlay hidden">
+        <div class="modal-box glass-heavy text-center" style="border-color: #ffb700; box-shadow: 0 0 50px rgba(255,183,0,0.3); max-width: 650px;">
+            <i class="fa-solid fa-gem fa-bounce" style="color: #ffb700; font-size: 5rem; margin-bottom: 20px;"></i>
+            <h2 class="font-heading" style="color: #ffb700; font-size: 2.5rem;">64GB LIMIT REACHED</h2>
+            <p class="text-muted mt-10 mb-30 font-code">Delete files or upgrade your cluster to continue.</p>
+            <div class="pricing-cards">
+                <div class="price-card glass-dark border-cyan">
+                    <h3 class="font-heading">128 GB</h3>
+                    <div class="price-wrap mt-10 mb-15">
+                        <span class="currency">৳</span><span class="price font-code font-bold">150</span>
+                    </div>
+                    <button class="action-btn theme-bg w-full theme-text-dark font-bold">PURCHASE</button>
+                </div>
+                <div class="price-card glass-panel" style="border: 2px solid #ffb700; transform: scale(1.1); z-index: 10; box-shadow: 0 0 30px rgba(255,183,0,0.3);">
+                    <h3 class="font-heading" style="color:#ffb700;">256 GB</h3>
+                    <div class="price-wrap mt-10 mb-15">
+                        <span class="currency" style="color:#ffb700;">৳</span><span class="price font-code font-bold" style="color:#ffb700;">250</span>
+                    </div>
+                    <button class="action-btn w-full font-bold" style="background:#ffb700; color:#000;">PURCHASE</button>
+                </div>
+            </div>
+            <button class="action-btn btn-outline w-full mt-40" onclick="closePremiumModal()">CLOSE</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
